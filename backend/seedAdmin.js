@@ -2,8 +2,12 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import dotenv from 'dotenv'
 import mongoose from 'mongoose'
+import dns from 'node:dns'
 import bcrypt from 'bcryptjs'
 import User from './models/User.js'
+
+// DNS workaround
+dns.setServers(['1.1.1.1', '8.8.8.8'])
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -32,7 +36,7 @@ async function seedAdmin() {
 
     if (existingUser) {
       console.log(`User found with email "${ADMIN_EMAIL}". Updating role to ADMIN and resetting password...`)
-      
+
       // Update role and password directly in MongoDB with hashed password, keeping existing name/phone intact
       await User.updateOne(
         { _id: existingUser._id },
